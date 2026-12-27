@@ -12,11 +12,12 @@ serving-size scaling; no backend.
 ## Environment & build
 - **Jekyll** is what deploys: GitHub Pages builds from `main` / root. Config in
   `_config.yml` (`baseurl: "/smurphs_cooking"` — always link via `relative_url`).
-- No `Gemfile` yet (task **COOK-3**). Until then, build locally with
-  `gem install bundler jekyll`, then `bundle exec jekyll serve` per the README.
-- `build.py` + `templates/` are a separate, unused Jinja static generator (needs
-  `python-frontmatter`, `markdown`, `jinja2`; no `requirements.txt`). Don't edit them to
-  change the live site (task **COOK-2**).
+- `Gemfile` pins `github-pages` (matches what GitHub Pages actually builds with, and bundles
+  `jekyll-redirect-from` and friends) plus `webrick` (dropped from the Ruby ≥ 3 stdlib,
+  needed for `jekyll serve`). Build locally with `bundle install && bundle exec jekyll build`
+  (or `serve`) — see Learnings for sandbox-specific gotchas.
+- `.github/workflows/ci.yml` runs on every push to `main` and every PR: a front-matter check
+  on `_recipes/*.md` (`title`/`date` required) plus `bundle exec jekyll build`.
 
 ## Layout
 - `_recipes/*.md` — one recipe per file; the filename is the URL slug
@@ -44,16 +45,28 @@ serving-size scaling; no backend.
 
 Durable facts from past tasks, promoted from `log/<ID>.md` by `mark-done` (max ~15).
 
-- Local build without a Gemfile (until COOK-3): `gem install --user-install jekyll
-  jekyll-feed jekyll-sitemap jekyll-seo-tag jekyll-redirect-from`, then `jekyll build`.
-  (COOK-6, COOK-8)
 - `tags.html` groups tags case-sensitively but its anchors use `slugify`, so mixed-case
   tags create duplicate groups. Keep tags lowercase. (COOK-6)
 - Files the site doesn't need must be listed in `_config.yml` `exclude`, or Jekyll
-  publishes them. (COOK-1)
+  publishes them — check it against the repo's actual root file list when adding a new root
+  file; `CLAUDE.md` was missing and got built into the site as `CLAUDE.html` until COOK-2
+  added it. (COOK-1, COOK-2)
 - Renamed recipes keep their old URL with `redirect_from` front matter
-  (`jekyll-redirect-from`, listed in `_config.yml` `plugins`). A Gemfile (COOK-3) must
-  include it. (COOK-8)
+  (`jekyll-redirect-from`, listed in `_config.yml` `plugins`); COOK-3's Gemfile (via
+  `github-pages`) already includes it. (COOK-8)
+- Decision: `build.py` + `templates/` (the unused Jinja generator) were deleted, not
+  documented-and-kept — Jekyll is the only generator that has ever deployed the live site,
+  and the Jinja script was dead template scaffolding (wrong site title, missing companion
+  module and `requirements.txt`). (COOK-2)
+- In this sandbox, `bundle` defaults to a bundler version that fails to resolve
+  `github-pages`'s dependency tree (old nested `Gemfile.lock` format) — use `bundle _2.5.22_
+  install` / `bundle _2.5.22_ exec …` instead. Also set `LANG=C.utf8 LC_ALL=C.utf8`: with no
+  locale set, `jekyll-sass-converter` 1.x errors on non-ASCII bytes in `.scss`
+  (`Invalid US-ASCII character`). Neither should matter on GitHub Actions (UTF-8 by default).
+  (COOK-3)
+- The front-matter check script needs `permitted_classes: [Date]` on `YAML.safe_load` —
+  `date:` values parse as a YAML date/timestamp, which Psych's safe loader rejects by default
+  (`Psych::DisallowedClass`). (COOK-4)
 
 ## Task protocol (dev-hub tasks)
 

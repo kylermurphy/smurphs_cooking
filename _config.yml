@@ -34,7 +34,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor/
-  - unparsed.md
 
 # Markdown settings
 markdown: kramdown
