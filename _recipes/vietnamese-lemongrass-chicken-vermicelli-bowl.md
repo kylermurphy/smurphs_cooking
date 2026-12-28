@@ -44,6 +44,8 @@ base_url: "https://www.instagram.com/"
 - 1 cup sugar
 - 1 cup white vinegar
 - 1 cup warm water
+- For the bowl:
+- Rice vermicelli noodles, cooked according to the packet
 
 ## Instructions
 
@@ -51,11 +53,11 @@ base_url: "https://www.instagram.com/"
 2. Make the pickles: Toss the carrots and daikon with the salt and rest for 10 minutes until softened. Rinse, drain, and gently squeeze out the water. Whisk the sugar, vinegar, and warm water until dissolved. Pack the vegetables into a clean jar and pour over the brine to cover. Seal and pickle for 1 hour at room temperature, or several hours to overnight in the fridge.
 3. Make the nuoc cham: Dissolve the sugar in the warm water. Add the fish sauce and lime juice, then stir in the garlic and chilies. Adjust to taste.
 4. Cook the chicken: Heat a skillet or grill pan over medium heat, lightly oiled if needed. Place the chicken smooth side down and cook for 5–6 minutes per side until golden and slightly charred. Spoon a little leftover marinade over in the last minute and let it cook into a glaze.
-5. Serve the chicken over vermicelli noodles with the pickles and nuoc cham.
+5. Serve the chicken over the cooked vermicelli with the pickles and nuoc cham.
 
 ## Notes
 
-> The post doesn't list the vermicelli, so there is no amount for it here.
+> The post doesn't give an amount for the vermicelli.
 >
 > Weights from the post: about 750–900g chicken, 250g carrots, and 450g daikon.
 >
