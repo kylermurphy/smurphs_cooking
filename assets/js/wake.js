@@ -10,7 +10,7 @@
   const HINTS = {
     off:    "Stops your phone dimming while you cook.",
     on:     "On. Your screen won’t dim or lock while this page is open.",
-    failed: "Your phone didn’t allow it. Low power mode can block this."
+    failed: "Your device didn’t allow it. Low power mode can block this."
   };
 
   document.addEventListener("DOMContentLoaded", function () {
