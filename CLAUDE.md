@@ -26,7 +26,6 @@ serving-size scaling; no backend.
 - `assets/js/search.js`, `assets/js/scale.js` — search and serving scaling;
   `assets/css/main.css`; source icons (`instagram`/`blueapron`/`hellofresh`/`web.png`)
   chosen from `png_list` in `_config.yml`.
-- `unparsed.md` — raw recipe text waiting to be converted (task **COOK-7**).
 
 ## Recipe format
 - Front matter: `title`, `date` (required); `description`, `tags`, `servings`,
@@ -67,6 +66,11 @@ Durable facts from past tasks, promoted from `log/<ID>.md` by `mark-done` (max ~
 - The front-matter check script needs `permitted_classes: [Date]` on `YAML.safe_load` —
   `date:` values parse as a YAML date/timestamp, which Psych's safe loader rejects by default
   (`Psych::DisallowedClass`). (COOK-4)
+- `assets/js/scale.js` only scales the first list on a recipe page, so keep all ingredients in one
+  flat list with no sub-headings. Mark groups with a plain bullet such as `For the sauce:`.
+  (COOK-7, COOK-9)
+- `scale.js` scales only the amount at the start of an ingredient line (fractions and ranges
+  work). Give one unit per line, since an equivalent in brackets won't scale. (COOK-10)
 
 ## Task protocol (dev-hub tasks)
 
