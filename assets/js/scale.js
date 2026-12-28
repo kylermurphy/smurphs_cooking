@@ -8,13 +8,17 @@
 (function() {
   'use strict';
 
-  // Fraction to decimal mapping for common fractions
+  // Fraction characters to decimal
   const FRACTIONS = {
     '½': 0.5, '⅓': 1/3, '⅔': 2/3, '¼': 0.25, '¾': 0.75,
-    '⅛': 1/8, '⅜': 3/8, '⅝': 5/8, '⅞': 7/8,
-    '1/2': 0.5, '1/3': 1/3, '2/3': 2/3, '1/4': 0.25, '3/4': 0.75,
-    '1/8': 1/8, '3/8': 3/8, '5/8': 5/8, '7/8': 7/8
+    '⅛': 1/8, '⅜': 3/8, '⅝': 5/8, '⅞': 7/8
   };
+
+  // One amount, longest form first: "1 1/2", "1/2", "1½", "½", "1.5", "2"
+  const AMOUNT = '(?:\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d*\\s?[½⅓⅔¼¾⅛⅜⅝⅞]|\\d+(?:\\.\\d+)?)';
+
+  // An amount or a range ("4-5", "1/4–1/2", "4 to 5") at the start of a line
+  const QUANTITY = new RegExp(`^(${AMOUNT})(?:(\\s*[-–—]\\s*|\\s+to\\s+)(${AMOUNT}))?`);
 
   // Reverse mapping: decimal to common fractions
   const DECIMAL_TO_FRACTIONS = {
@@ -27,25 +31,21 @@
   let originalServings = null;
 
   /**
-   * Parse a quantity string and return the numeric value
-   * Handles formats like "1", "1/2", "½", "1 1/2", etc.
+   * Parse a single amount and return its numeric value
+   * Handles "1", "1.5", "1/2", "½", "1 1/2" and "1½"
    */
-  function parseQuantity(str) {
-    if (!str) return 0;
-    str = str.trim();
-    
-    // Check for fractions
-    for (const [frac, decimal] of Object.entries(FRACTIONS)) {
-      if (str.includes(frac)) {
-        const rest = str.replace(frac, '').trim();
-        const whole = rest ? parseFloat(rest) : 0;
-        return whole + decimal;
-      }
+  function parseAmount(str) {
+    const fraction = str.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/);
+    if (fraction) {
+      return Number(fraction[1] || 0) + Number(fraction[2]) / Number(fraction[3]);
     }
-    
-    // Plain number
-    const num = parseFloat(str);
-    return isNaN(num) ? 0 : num;
+
+    const last = str.slice(-1);
+    if (last in FRACTIONS) {
+      return Number(str.slice(0, -1)) + FRACTIONS[last];
+    }
+
+    return parseFloat(str);
   }
 
   /**
@@ -75,32 +75,27 @@
     }
     
     // Fall back to decimal (rounded to 2 places)
-    const decimalPart = decimal.toFixed(2).replace(/\.?0+$/, '');
-    return whole > 0 ? `${whole} ${decimalPart}` : decimalPart;
+    return num.toFixed(2).replace(/\.?0+$/, '');
   }
 
   /**
-   * Extract the quantity from an ingredient line
+   * Extract the quantity from the start of an ingredient line
    * "3 cups flour" → "3"
    * "1½ tsp salt" → "1½"
+   * "4–5 garlic cloves" → "4–5"
    */
   function extractQuantity(ingredientText) {
-    // Match leading numbers, fractions, or mixed fractions
-    const match = ingredientText.match(/^(\d+(?:\.\d+)?|\d+\s*\/\s*\d+|[½⅓⅔¼¾⅛⅜⅝⅞]|\d+\s*[½⅓⅔¼¾⅛⅜⅝⅞]|\d+\s*\d+\s*\/\s*\d+)/);
+    const match = ingredientText.match(QUANTITY);
     return match ? match[0] : null;
   }
 
   /**
-   * Scale an ingredient quantity
+   * Scale an ingredient quantity; both ends of a range are scaled
    */
   function scaleQuantity(originalQty, scale) {
-    if (!originalQty) return '';
-    
-    const parsed = parseQuantity(originalQty);
-    if (parsed === 0) return '';
-    
-    const scaled = parsed * scale;
-    return formatQuantity(scaled);
+    const [, low, separator, high] = originalQty.match(QUANTITY);
+    const scaled = formatQuantity(parseAmount(low) * scale);
+    return high ? scaled + separator + formatQuantity(parseAmount(high) * scale) : scaled;
   }
 
   /**
@@ -145,9 +140,7 @@
         item.textContent = original;
       } else if (quantity) {
         // Scale the quantity
-        const scaled = scaleQuantity(quantity, currentScale);
-        const rest = original.substring(quantity.length).trim();
-        item.textContent = scaled ? `${scaled} ${rest}` : rest;
+        item.textContent = scaleQuantity(quantity, currentScale) + original.substring(quantity.length);
       } else {
         // No quantity to scale
         item.textContent = original;
