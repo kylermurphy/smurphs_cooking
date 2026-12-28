@@ -24,25 +24,25 @@ layout: default
 
       <!-- Meta bar -->
       <dl class="recipe-meta-bar">
-        {% if page.prep_time %}
+        {% if page.prep_time and page.prep_time != "" %}
         <div class="meta-bar-item">
           <dt>Prep</dt>
           <dd itemprop="prepTime">{{ page.prep_time }}</dd>
         </div>
         {% endif %}
-        {% if page.cook_time %}
+        {% if page.cook_time and page.cook_time != "" %}
         <div class="meta-bar-item">
           <dt>Cook</dt>
           <dd itemprop="cookTime">{{ page.cook_time }}</dd>
         </div>
         {% endif %}
-        {% if page.total_time %}
+        {% if page.total_time and page.total_time != "" %}
         <div class="meta-bar-item">
           <dt>Total</dt>
           <dd itemprop="totalTime">{{ page.total_time }}</dd>
         </div>
         {% endif %}
-        {% if page.servings %}
+        {% if page.servings and page.servings != "" %}
         <div class="meta-bar-item">
           <dt>Serves</dt>
           <dd itemprop="recipeYield">{{ page.servings }}</dd>
@@ -50,21 +50,17 @@ layout: default
         {% endif %}
         {% if page.src_url and page.base_url %}
         <div class="meta-bar-item">
-          <dt>Link</dt>
+          <dt>Source</dt>
           <dd itemprop="recipeSource">
+            {% assign source_icon = "web" %}
             {% for icon in site.png_list %}
-              {% if page.base_url contains icon %}
-              <a href="{{ page.src_url }}" target="_blank" rel="noopener">
-                <img src="../../assets/{{ icon }}.png" alt="Link to Recipe" style="width: auto; height: 48px;">
-              </a>
-                {% break %}
-              {% endif %}
-              {% if forloop.last %}
-              <a href="{{ page.src_url }}" target="_blank" rel="noopener">
-              <img src="../assets/web.png" alt="Link to Recipe">
-              </a>
-              {% endif %}
+              {% if page.base_url contains icon %}{% assign source_icon = icon %}{% break %}{% endif %}
             {% endfor %}
+            {% capture icon_url %}{{ '/assets/' | append: source_icon | append: '.png' | relative_url }}{% endcapture %}
+            <!-- The icon is a mask, so it takes the theme's gold -->
+            <a href="{{ page.src_url }}" class="source-link" target="_blank" rel="noopener" aria-label="Original recipe">
+              <span class="source-icon" style="-webkit-mask-image: url('{{ icon_url }}'); mask-image: url('{{ icon_url }}')"></span>
+            </a>
           </dd>
         </div>
         {% endif %}
@@ -73,15 +69,25 @@ layout: default
     </div>
   </header>
 
-  <!-- ── Scaling Controls ────────────────────────── -->
-  <div class="recipe-scaling-controls">
-    <p class="scaling-label">Scale Recipe:</p>
-    <div class="scaling-buttons">
-      <button class="scale-btn" data-scale="0.5" title="Half recipe">½</button>
-      <button class="scale-btn active" data-scale="1" title="Normal recipe">1×</button>
-      <button class="scale-btn" data-scale="2" title="Double recipe">2×</button>
-      <button class="scale-btn" data-scale="3" title="Triple recipe">3×</button>
+  <!-- ── Cooking Controls ────────────────────────── -->
+  <div class="recipe-controls">
+    <div class="recipe-scaling" role="group" aria-labelledby="scaling-label">
+      <p class="scaling-label" id="scaling-label">Scale recipe</p>
+      <div class="scaling-buttons">
+        <button class="scale-btn" type="button" data-scale="0.5" aria-pressed="false" title="Half recipe">1/2×</button>
+        <button class="scale-btn active" type="button" data-scale="1" aria-pressed="true" title="Normal recipe">1×</button>
+        <button class="scale-btn" type="button" data-scale="2" aria-pressed="false" title="Double recipe">2×</button>
+        <button class="scale-btn" type="button" data-scale="3" aria-pressed="false" title="Triple recipe">3×</button>
+      </div>
     </div>
+    <!-- Shown by wake.js where the browser can keep the screen on -->
+    <button class="wake-toggle" type="button" role="switch" aria-checked="false" aria-labelledby="wake-label" aria-describedby="wake-hint" hidden>
+      <span class="wake-text">
+        <span class="wake-label" id="wake-label">Keep screen on</span>
+        <span class="wake-hint" id="wake-hint"></span>
+      </span>
+      <span class="wake-switch" aria-hidden="true"></span>
+    </button>
   </div>
 
   <!-- ── Body ─────────────────────────────────────── -->

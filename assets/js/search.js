@@ -19,25 +19,28 @@
     const links  = document.querySelector(".nav-links");
     if (!toggle || !links) return;
 
+    const header   = document.querySelector(".site-header");
+    const backdrop = document.querySelector(".nav-backdrop");
+
+    function setOpen(open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      header.classList.toggle("is-menu-open", open);
+    }
+
     toggle.addEventListener("click", function () {
-      const expanded = this.getAttribute("aria-expanded") === "true";
-      this.setAttribute("aria-expanded", String(!expanded));
-      links.classList.toggle("is-open", !expanded);
+      setOpen(this.getAttribute("aria-expanded") !== "true");
     });
 
-    // Close menu when a nav link is tapped on mobile
+    // Close when a link or the dimmed page is tapped
     links.querySelectorAll(".nav-link").forEach(function (link) {
-      link.addEventListener("click", function () {
-        toggle.setAttribute("aria-expanded", "false");
-        links.classList.remove("is-open");
-      });
+      link.addEventListener("click", function () { setOpen(false); });
     });
+    if (backdrop) backdrop.addEventListener("click", function () { setOpen(false); });
 
     // Close on Escape
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && links.classList.contains("is-open")) {
-        toggle.setAttribute("aria-expanded", "false");
-        links.classList.remove("is-open");
+      if (e.key === "Escape" && header.classList.contains("is-menu-open")) {
+        setOpen(false);
         toggle.focus();
       }
     });

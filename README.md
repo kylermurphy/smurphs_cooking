@@ -2,7 +2,8 @@
 
 A personal recipe site built with Jekyll and hosted on GitHub Pages at
 [kylermurphy.github.io/smurphs_cooking](https://kylermurphy.github.io/smurphs_cooking).
-Dark editorial theme, full-text search, and tag filtering — no database, no backend.
+Light and dark themes, full-text search, tag filtering, recipe scaling, and a keep-screen-on switch —
+no database, no backend.
 
 ## Running locally
 

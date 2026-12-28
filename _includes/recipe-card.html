@@ -33,18 +33,18 @@
 
     <!-- Meta: time and servings -->
     <dl class="recipe-card-meta">
-      {% if include.recipe.total_time %}
+      {% if include.recipe.total_time and include.recipe.total_time != "" %}
       <div class="recipe-meta-item">
         <dt>Time</dt>
         <dd>{{ include.recipe.total_time }}</dd>
       </div>
-      {% elsif include.recipe.cook_time %}
+      {% elsif include.recipe.cook_time and include.recipe.cook_time != "" %}
       <div class="recipe-meta-item">
         <dt>Cook</dt>
         <dd>{{ include.recipe.cook_time }}</dd>
       </div>
       {% endif %}
-      {% if include.recipe.servings %}
+      {% if include.recipe.servings and include.recipe.servings != "" %}
       <div class="recipe-meta-item">
         <dt>Serves</dt>
         <dd>{{ include.recipe.servings }}</dd>

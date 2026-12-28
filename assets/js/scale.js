@@ -20,10 +20,16 @@
   // An amount or a range ("4-5", "1/4–1/2", "4 to 5") at the start of a line
   const QUANTITY = new RegExp(`^(${AMOUNT})(?:(\\s*[-–—]\\s*|\\s+to\\s+)(${AMOUNT}))?`);
 
-  // Reverse mapping: decimal to common fractions
+  // Decimal to common fractions. Written as "1/2", because "½" is too small to
+  // read in the site's font.
   const DECIMAL_TO_FRACTIONS = {
-    '0.5': '½', '0.33': '⅓', '0.67': '⅔', '0.25': '¼', '0.75': '¾',
-    '0.125': '⅛', '0.375': '⅜', '0.625': '⅝', '0.875': '⅞'
+    '0.5': '1/2', '0.33': '1/3', '0.67': '2/3', '0.25': '1/4', '0.75': '3/4',
+    '0.125': '1/8', '0.375': '3/8', '0.625': '5/8', '0.875': '7/8'
+  };
+
+  const FRACTION_TEXT = {
+    '½': '1/2', '⅓': '1/3', '⅔': '2/3', '¼': '1/4', '¾': '3/4',
+    '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8'
   };
 
   let currentScale = 1;
@@ -50,7 +56,7 @@
 
   /**
    * Format a decimal number as a readable quantity
-   * 0.5 → "½", 1.5 → "1½", 2 → "2", etc.
+   * 0.5 → "1/2", 1.5 → "1 1/2", 2 → "2", etc.
    */
   function formatQuantity(num) {
     if (num === 0) return '';
@@ -70,7 +76,7 @@
     const decimalStr = decimal.toFixed(3);
     for (const [key, val] of Object.entries(DECIMAL_TO_FRACTIONS)) {
       if (Math.abs(parseFloat(key) - decimal) < 0.01) {
-        return whole > 0 ? `${whole}${val}` : val;
+        return whole > 0 ? `${whole} ${val}` : val;
       }
     }
     
@@ -96,6 +102,22 @@
     const [, low, separator, high] = originalQty.match(QUANTITY);
     const scaled = formatQuantity(parseAmount(low) * scale);
     return high ? scaled + separator + formatQuantity(parseAmount(high) * scale) : scaled;
+  }
+
+  /**
+   * Rewrite "½" as "1/2" and "1½" as "1 1/2" throughout the recipe
+   */
+  function spellOutFractions() {
+    const body = document.querySelector('.recipe-body');
+    if (!body) return;
+
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const text = node.data.replace(/(\d?)\s?([½⅓⅔¼¾⅛⅜⅝⅞])/g, (match, digit, fraction) =>
+        digit ? `${digit} ${FRACTION_TEXT[fraction]}` : match.replace(fraction, FRACTION_TEXT[fraction]));
+      if (text !== node.data) node.data = text;
+    }
   }
 
   /**
@@ -185,8 +207,10 @@
         const scale = parseFloat(this.getAttribute('data-scale'));
         
         // Update active state
-        buttons.forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
+        buttons.forEach(b => {
+          b.classList.toggle('active', b === this);
+          b.setAttribute('aria-pressed', String(b === this));
+        });
         
         // Update scale
         currentScale = scale;
@@ -206,6 +230,7 @@
    * Initialize on page load
    */
   document.addEventListener('DOMContentLoaded', function() {
+    spellOutFractions();
     initializeIngredients();
     setupScaleButtons();
   });
