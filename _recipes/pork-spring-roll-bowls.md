@@ -7,7 +7,7 @@ tags:
   - pork
   - rice bowl
   - dinner
-servings: "2"
+servings: "4"
 prep_time: ""
 cook_time: ""
 total_time: "35 mins"
@@ -18,26 +18,26 @@ base_url: "https://www.hellofresh.ca/"
 ## Ingredients
 
 - For the rice:
-- 1 tbsp sesame oil
-- ½ tbsp grated ginger, divided between the rice and the pork
-- ¾ cup jasmine rice
-- 1¼ cups water
-- ⅛ tsp salt
-- 1 tbsp black sesame seeds
+- 2 tbsp sesame oil
+- 1 tbsp grated ginger, divided between the rice and the pork
+- 1½ cups jasmine rice
+- 2½ cups water
+- ¼ tsp salt
+- 2 tbsp black sesame seeds
 - For the slaw:
-- 170g coleslaw cabbage mix
+- 340g coleslaw cabbage mix
 - 2 green onions, thinly sliced
-- 1 tbsp rice vinegar
-- 1 tbsp oil
-- ¼ tsp sugar
+- 2 tbsp rice vinegar
+- 2 tbsp oil
+- ½ tsp sugar
 - For the pork:
-- ½ tbsp oil
-- 250g ground pork
-- 2 garlic cloves, minced or grated
-- ¼ cup hoisin sauce
+- 1 tbsp oil
+- 500g ground pork
+- 4 garlic cloves, minced or grated
+- ½ cup hoisin sauce
 - To serve:
-- 4 tbsp plum sauce
-- 28g crispy shallots
+- ½ cup plum sauce
+- 56g crispy shallots
 - Salt and pepper, to taste
 
 ## Instructions
