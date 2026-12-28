@@ -34,7 +34,11 @@
 <!-- Fonts: Playfair Display (editorial serif) + DM Mono (measurements) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet">
+
+<!-- Sets the light or dark theme before the first paint, so it must not be deferred -->
+<meta name="theme-color" content="#17161a">
+<script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
 
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
