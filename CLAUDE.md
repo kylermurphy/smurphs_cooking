@@ -30,7 +30,8 @@ serving-size scaling; no backend.
 ## Recipe format
 - Front matter: `title`, `date` (required); `description`, `tags`, `servings`,
   `prep_time`, `cook_time`, `total_time`, `src_url` (original post/page), `base_url`
-  (source site, picks the icon).
+  (source site, picks the icon), `image` (`/assets/recipes/<slug>.webp`, 720 × 848, cropped to the
+  food) and `image_credit` (`@creator`). Without `image` the site shows a placeholder.
 - Sections: `## Ingredients` (bullet list), `## Instructions` (numbered),
   `## Notes` (blockquote). The CSS and scaling JS depend on these headings.
 - Tags are lowercase (see Learnings).
@@ -79,6 +80,10 @@ Durable facts from past tasks, promoted from `log/<ID>.md` by `mark-done` (max ~
   the head, or the wrong theme flashes. (COOK-11)
 - HelloFresh pages include the full recipe as JSON-LD (`"@type": "Recipe"`) for 2 servings. The
   4-serving amounts are in the `yields` of `__NEXT_DATA__`, and not everything doubles. (COOK-13)
+- Keep instruction steps plain text. Steps are a CSS grid, so code, bold or a link inside a step breaks
+  onto its own line. Write temperatures as 400°F, without backticks. (COOK-14)
+- Get Instagram photos from `/p/<code>/embed/captioned/` (`EmbeddedMediaImage`), not `og:image`, which
+  is small and has a play button. Space requests about 25 seconds apart to avoid a 429. (COOK-15)
 
 ## Task protocol (dev-hub tasks)
 
