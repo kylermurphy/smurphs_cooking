@@ -419,6 +419,7 @@ ul, ol { list-style: none; }
   border-radius: 99px;
   background: rgba(23, 22, 26, 0.85);
   font-size: 0.8125rem;
+  white-space: nowrap;
   color: #fff;
 }
 

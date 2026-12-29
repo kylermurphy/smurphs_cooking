@@ -23,7 +23,7 @@
     <p class="recipe-card-time">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
            stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-      {{ card_time }}
+      {{ card_time | replace: "minutes", "min" | replace: "mins", "min" | replace: "hours", "hr" | replace: "hour", "hr" | replace: "hrs", "hr" }}
     </p>
     {% endif %}
   </div>

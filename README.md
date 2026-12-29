@@ -37,6 +37,8 @@ cook_time: "30 minutes"
 total_time: "45 minutes"
 src_url: "https://www.instagram.com/reel/SHORTCODE/"
 base_url: "https://www.instagram.com"
+image: "/assets/recipes/my-recipe.webp"
+image_credit: "@creator"
 ---
 
 ## Ingredients
@@ -84,6 +86,8 @@ output `.md` file straight into `_recipes/`. See that repo's README for usage.
 | `total_time`     |          | `"1 hour 5 minutes"`          |
 | `src_url`        |          | original recipe URL (Instagram post, recipe site page) |
 | `base_url`       |          | the source site's base URL, e.g. `"https://www.instagram.com"` — matched against `png_list` in `_config.yml` to pick the source icon shown on the recipe page |
+| `image`          |          | photo of the dish in `assets/recipes/`: 720 × 848 WebP, named after the recipe file. Without one, the site shows a placeholder |
+| `image_credit`   |          | who took the photo, e.g. `"@creator"`; links to `src_url` |
 
 ## Content conventions
 
