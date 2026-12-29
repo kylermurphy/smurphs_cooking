@@ -12,6 +12,8 @@ cook_time: ""
 total_time: ""
 src_url: "https://www.instagram.com/reel/Df5yMxJOV1Q/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/caramel-apple-cups.webp"
+image_credit: "@jaredv68"
 ---
 
 ## Ingredients

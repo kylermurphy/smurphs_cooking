@@ -14,6 +14,8 @@ cook_time: "35-40 mins"
 total_time: ""
 src_url: "https://www.instagram.com/p/C6wht0IOP5s/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/chicken-rice-bowl.webp"
+image_credit: "@shredhappens"
 ---
 
 ## Ingredients

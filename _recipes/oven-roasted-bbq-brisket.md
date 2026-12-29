@@ -13,6 +13,8 @@ cook_time: "5 hours"
 total_time: "5 hours 35 mins"
 src_url: "https://www.instagram.com/reel/Da4URnslOZM/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/oven-roasted-bbq-brisket.webp"
+image_credit: "@quotidianrecipes"
 ---
 
 ## Ingredients

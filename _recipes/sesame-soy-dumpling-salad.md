@@ -12,6 +12,8 @@ cook_time: ""
 total_time: "35 mins"
 src_url: "https://www.instagram.com/p/DYsj30xEiTB/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/sesame-soy-dumpling-salad.webp"
+image_credit: "@simple.home.edit"
 ---
 
 ## Ingredients

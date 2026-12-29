@@ -16,6 +16,8 @@ src_url : "https://www.instagram.com/p/CmtnP3cJscQ/"
 base_url: "https://www.instagram.com/"
 redirect_from:
   - /recipes/cheesey-taco-rice/
+image: "/assets/recipes/cheesy-taco-rice.webp"
+image_credit: "@cookinginthemidwest"
 ---
 
 ## Ingredients

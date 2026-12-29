@@ -14,6 +14,8 @@ cook_time: "25 mins"
 total_time: ""
 src_url: "https://www.instagram.com/reel/DH6YE9wvLpi/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/honey-vanilla-granola.webp"
+image_credit: "@morgantaylerathome"
 ---
 
 ## Ingredients

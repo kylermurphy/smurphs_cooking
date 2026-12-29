@@ -13,6 +13,8 @@ cook_time: "4+ hours"
 total_time: ""
 src_url: "https://www.instagram.com/p/C4oFZSgPxvz/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/chuck-roast-tacos.webp"
+image_credit: "@olivia.adriance"
 ---
 
 ## Ingredients

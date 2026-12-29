@@ -14,6 +14,8 @@ cook_time: ""
 total_time: ""
 src_url: "https://www.instagram.com/reel/DbWXghISLMu/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/street-corn-chicken-bowls.webp"
+image_credit: "@recipeincaption"
 ---
 
 ## Ingredients

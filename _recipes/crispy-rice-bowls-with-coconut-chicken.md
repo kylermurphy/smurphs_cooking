@@ -13,6 +13,8 @@ cook_time: "20 mins"
 total_time: "40 mins"
 src_url: "https://badbatchbaking.com/crispy-rice-bowls-with-coconut-chicken/"
 base_url: "https://badbatchbaking.com/"
+image: "/assets/recipes/crispy-rice-bowls-with-coconut-chicken.webp"
+image_credit: "Bad Batch Baking"
 ---
 
 ## Ingredients

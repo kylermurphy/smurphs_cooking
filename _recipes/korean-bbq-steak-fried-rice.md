@@ -16,6 +16,8 @@ cook_time: ""
 total_time: ""
 src_url: "https://www.instagram.com/reel/DYf6nLyOaBz/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/korean-bbq-steak-fried-rice.webp"
+image_credit: "@prestigecookingllc"
 ---
 
 ## Ingredients

@@ -13,6 +13,8 @@ cook_time: ""
 total_time: "35 mins"
 src_url: "https://www.hellofresh.ca/recipes/pork-spring-roll-inspired-bowls-643514b3dfb12de31906c1f5"
 base_url: "https://www.hellofresh.ca/"
+image: "/assets/recipes/pork-spring-roll-bowls.webp"
+image_credit: "HelloFresh"
 ---
 
 ## Ingredients

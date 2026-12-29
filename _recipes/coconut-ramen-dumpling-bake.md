@@ -14,6 +14,8 @@ cook_time: "12–15 minutes"
 total_time: ""
 src_url: "https://www.instagram.com/p/DMSD7e0IT3z/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/coconut-ramen-dumpling-bake.webp"
+image_credit: "@bosh.tv"
 ---
 
 ## Ingredients

@@ -15,6 +15,8 @@ cook_time: ""
 total_time: ""
 src_url: "https://www.instagram.com/reel/DUGbbFmkelf/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/steak-cheese-and-rice.webp"
+image_credit: "@cookinginthemidwest"
 ---
 
 ## Ingredients

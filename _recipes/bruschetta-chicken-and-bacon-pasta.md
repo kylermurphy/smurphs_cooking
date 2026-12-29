@@ -14,6 +14,8 @@ cook_time: "15 mins"
 total_time: ""
 src_url: "https://www.instagram.com/p/DWCfPfKkVHE/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/bruschetta-chicken-and-bacon-pasta.webp"
+image_credit: "@ellies.fav.eats"
 ---
 
 ## Ingredients

@@ -14,6 +14,8 @@ cook_time: "55-70 min"
 total_time: ""
 src_url: "https://www.instagram.com/p/DPeSD8TkRBX/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/one-pot-butter-chicken.webp"
+image_credit: "@seattlehanddoc"
 ---
 
 ## Ingredients

@@ -13,6 +13,8 @@ cook_time: "3 hours"
 total_time: ""
 src_url: "https://www.instagram.com/reel/DbJXekVPK-5/?igsh=MWcyMWZ2a2s5MWZwaw=="
 base_url: "https://www.instagram.com"
+image: "/assets/recipes/braised-short-ribs.webp"
+image_credit: "@seattlehanddoc"
 ---
 
 ## Ingredients
