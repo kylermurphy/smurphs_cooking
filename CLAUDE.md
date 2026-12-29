@@ -23,8 +23,8 @@ serving-size scaling; no backend.
 - `_recipes/*.md` — one recipe per file; the filename is the URL slug
   (`/recipes/<name>/`). The layout `recipe` is applied automatically.
 - `_layouts/`, `_includes/` — page templates; `index.html`, `tags.html` — list pages.
-- `assets/js/search.js`, `assets/js/scale.js` — search and serving scaling;
-  `assets/css/main.css`; source icons (`instagram`/`blueapron`/`hellofresh`/`web.png`)
+- `assets/js/`: `search.js` (search, phone menu, tag filter), `scale.js` (serving scaling),
+  `theme.js` (light/dark), `wake.js` (keep screen on); `assets/css/main.css`; source icons (`instagram`/`blueapron`/`hellofresh`/`web.png`)
   chosen from `png_list` in `_config.yml`.
 
 ## Recipe format
@@ -71,6 +71,14 @@ Durable facts from past tasks, promoted from `log/<ID>.md` by `mark-done` (max ~
   (COOK-7, COOK-9)
 - `scale.js` scales only the amount at the start of an ingredient line (fractions and ranges
   work). Give one unit per line, since an equivalent in brackets won't scale. (COOK-10)
+- Every color in `main.css` is a token with a dark and a light value. Add new colors to both sets
+  and keep text at 4.5:1 contrast or better. (COOK-11)
+- Don't put `position: fixed` elements inside `.site-header`: its `backdrop-filter` makes them
+  relative to the header, not the screen. (COOK-11)
+- The CSP blocks inline scripts, so scripts go in `assets/js/`. `theme.js` must stay non-deferred in
+  the head, or the wrong theme flashes. (COOK-11)
+- HelloFresh pages include the full recipe as JSON-LD (`"@type": "Recipe"`) for 2 servings. The
+  4-serving amounts are in the `yields` of `__NEXT_DATA__`, and not everything doubles. (COOK-13)
 
 ## Task protocol (dev-hub tasks)
 
