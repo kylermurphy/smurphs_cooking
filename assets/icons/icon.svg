@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The PNGs in this folder are made from this file, without the rounded corners -->
+  <rect width="512" height="512" rx="96" fill="#17161a"/>
+  <circle cx="256" cy="256" r="172" fill="none" stroke="#e0bd74" stroke-width="38"/>
+  <g fill="#17161a"><circle cx="414.9" cy="321.8" r="10"/><circle cx="321.8" cy="414.9" r="10"/><circle cx="190.2" cy="414.9" r="10"/><circle cx="97.1" cy="321.8" r="10"/><circle cx="97.1" cy="190.2" r="10"/><circle cx="190.2" cy="97.1" r="10"/><circle cx="321.8" cy="97.1" r="10"/><circle cx="414.9" cy="190.2" r="10"/></g>
+  <g transform="rotate(45 256 256)" fill="#e0bd74"><rect x="245" y="222" width="22" height="146" rx="11"/><path d="M220 146a7 7 0 0 1 14 0v44h15v-44a7 7 0 0 1 14 0v44h15v-44a7 7 0 0 1 14 0v56a36 36 0 0 1-72 0Z"/></g>
+  <g transform="rotate(-45 256 256)"><rect x="239" y="222" width="34" height="152" rx="17" fill="#17161a"/><rect x="245" y="222" width="22" height="146" rx="11" fill="#e0bd74"/><ellipse cx="256" cy="184" rx="34" ry="48" fill="#e0bd74"/></g>
+</svg>
