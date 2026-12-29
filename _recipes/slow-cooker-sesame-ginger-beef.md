@@ -13,6 +13,8 @@ cook_time: "8–9 hrs"
 total_time: ""
 src_url: "https://www.instagram.com/reel/DcM3Ec7ycdy/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/slow-cooker-sesame-ginger-beef.webp"
+image_credit: "@cookwithchel"
 ---
 
 ## Ingredients

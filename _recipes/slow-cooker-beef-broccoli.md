@@ -15,6 +15,8 @@ cook_time: "6.5 hours"
 total_time: ""
 src_url: "https://www.instagram.com/p/CyTZzd7uow0/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/slow-cooker-beef-broccoli.webp"
+image_credit: "@ketosnackz"
 ---
 
 ## Ingredients

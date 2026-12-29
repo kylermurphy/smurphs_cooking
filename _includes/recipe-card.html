@@ -11,45 +11,32 @@
 >
   <a href="{{ include.recipe.url | relative_url }}" class="recipe-card-link" tabindex="-1" aria-hidden="true"></a>
 
-  <div class="recipe-card-body">
-    <!-- Tags -->
-    {% if include.recipe.tags %}
-    <div class="recipe-card-tags" aria-label="Tags">
-      {% for tag in include.recipe.tags limit:3 %}
-      <a href="{{ '/tags' | relative_url }}#{{ tag | slugify }}" class="tag">{{ tag }}</a>
-      {% endfor %}
-    </div>
+  <div class="recipe-card-media">
+    {% if include.recipe.image %}
+    <img src="{{ include.recipe.image | relative_url }}" alt="" width="720" height="848" loading="lazy" decoding="async">
+    {% else %}
+    <div class="photo-placeholder" aria-hidden="true">{{ include.recipe.title }}</div>
     {% endif %}
-
-    <!-- Title -->
-    <h2 class="recipe-card-title">
-      <a href="{{ include.recipe.url | relative_url }}">{{ include.recipe.title }}</a>
-    </h2>
-
-    <!-- Description -->
-    {% if include.recipe.description %}
-    <p class="recipe-card-desc">{{ include.recipe.description }}</p>
+    {% assign card_time = include.recipe.total_time %}
+    {% if card_time == nil or card_time == "" %}{% assign card_time = include.recipe.cook_time %}{% endif %}
+    {% if card_time and card_time != "" %}
+    <p class="recipe-card-time">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      {{ card_time | replace: "minutes", "min" | replace: "mins", "min" | replace: "hours", "hr" | replace: "hour", "hr" | replace: "hrs", "hr" }}
+    </p>
     {% endif %}
-
-    <!-- Meta: time and servings -->
-    <dl class="recipe-card-meta">
-      {% if include.recipe.total_time and include.recipe.total_time != "" %}
-      <div class="recipe-meta-item">
-        <dt>Time</dt>
-        <dd>{{ include.recipe.total_time }}</dd>
-      </div>
-      {% elsif include.recipe.cook_time and include.recipe.cook_time != "" %}
-      <div class="recipe-meta-item">
-        <dt>Cook</dt>
-        <dd>{{ include.recipe.cook_time }}</dd>
-      </div>
-      {% endif %}
-      {% if include.recipe.servings and include.recipe.servings != "" %}
-      <div class="recipe-meta-item">
-        <dt>Serves</dt>
-        <dd>{{ include.recipe.servings }}</dd>
-      </div>
-      {% endif %}
-    </dl>
   </div>
+
+  <h2 class="recipe-card-title">
+    <a href="{{ include.recipe.url | relative_url }}">{{ include.recipe.title }}</a>
+  </h2>
+
+  {% if include.recipe.tags %}
+  <div class="recipe-card-tags" aria-label="Tags">
+    {% for tag in include.recipe.tags limit:3 %}
+    <a href="{{ '/tags' | relative_url }}#{{ tag | slugify }}" class="tag">{{ tag }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
 </article>

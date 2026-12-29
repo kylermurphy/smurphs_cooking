@@ -14,6 +14,8 @@ cook_time: "2 hrs 30 mins"
 total_time: ""
 src_url: "https://www.instagram.com/reel/DdZqi4IJxxf/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/beef-and-guinness-stew.webp"
+image_credit: "@foodiligence"
 ---
 
 ## Ingredients

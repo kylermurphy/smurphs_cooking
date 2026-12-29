@@ -15,6 +15,8 @@ src_url: "https://www.instagram.com/p/CynRiw7OWi8/"
 base_url: "https://www.instagram.com/"
 redirect_from:
   - /recipes/egg-roll-ramnen/
+image: "/assets/recipes/egg-roll-ramen.webp"
+image_credit: "@eatinghealthygram"
 ---
 
 ## Ingredients

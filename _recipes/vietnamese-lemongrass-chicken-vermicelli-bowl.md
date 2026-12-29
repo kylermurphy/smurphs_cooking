@@ -14,6 +14,8 @@ cook_time: ""
 total_time: ""
 src_url: "https://www.instagram.com/reel/Dbtn2K4SMUZ/"
 base_url: "https://www.instagram.com/"
+image: "/assets/recipes/vietnamese-lemongrass-chicken-vermicelli-bowl.webp"
+image_credit: "@seattlehanddoc"
 ---
 
 ## Ingredients

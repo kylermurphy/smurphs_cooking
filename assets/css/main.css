@@ -339,8 +339,8 @@ ul, ol { list-style: none; }
 
 .recipes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 2rem 1.25rem;
 }
 
 /* Empty state */
@@ -355,125 +355,95 @@ ul, ol { list-style: none; }
 .recipes-empty p { font-size: 0.9375rem; }
 
 /* ── Recipe card ────────────────────────────────────────────── */
+/* A photo (or a placeholder) with the time on it, then the title and tags */
 .recipe-card {
   position: relative;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s var(--ease-spring),
-              border-color 0.3s var(--ease),
-              box-shadow 0.3s var(--ease),
-              background 0.3s var(--ease);
-  /* Staggered entrance animation */
-  animation: card-in 0.5s var(--ease) both;
+  gap: 0.6rem;
+  min-width: 0;
 }
-
-@keyframes card-in {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Apply staggered delays via nth-child */
-.recipe-card:nth-child(1) { animation-delay: 0.05s; }
-.recipe-card:nth-child(2) { animation-delay: 0.10s; }
-.recipe-card:nth-child(3) { animation-delay: 0.15s; }
-.recipe-card:nth-child(4) { animation-delay: 0.20s; }
-.recipe-card:nth-child(5) { animation-delay: 0.25s; }
-.recipe-card:nth-child(6) { animation-delay: 0.30s; }
-.recipe-card:nth-child(7) { animation-delay: 0.35s; }
-.recipe-card:nth-child(8) { animation-delay: 0.40s; }
-.recipe-card:nth-child(9) { animation-delay: 0.45s; }
-
-.recipe-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--gold-glow) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-  pointer-events: none;
-}
-
-.recipe-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-gold);
-  background: var(--card-hover);
-  box-shadow: 0 12px 40px var(--shadow), 0 0 0 1px var(--border-gold);
-}
-.recipe-card:hover::before { opacity: 1; }
 
 /* The link covers the full card (accessible — title is the real link) */
 .recipe-card-link {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  border-radius: var(--radius);
-}
-
-.recipe-card-body {
-  position: relative;
   z-index: 1;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  flex: 1;
+  border-radius: 12px;
 }
 
-.recipe-card-tags {
+.recipe-card-media {
+  position: relative;
+  aspect-ratio: 17 / 20;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+}
+.recipe-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease);
+}
+.recipe-card:hover .recipe-card-media img { transform: scale(1.03); }
+
+/* Shown until a recipe has a photo */
+.photo-placeholder {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 1rem;
+  background: var(--gold-muted);
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--gold);
+}
+
+/* Dark in both themes, so it reads on any photo */
+.recipe-card-time {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 99px;
+  background: rgba(23, 22, 26, 0.85);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  color: #fff;
 }
 
 .recipe-card-title {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.375rem;
+  font-size: 1.1875rem;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--text);
   letter-spacing: -0.01em;
+  color: var(--text);
 }
-.recipe-card-title a {
-  text-decoration: none;
-  color: inherit;
-  position: relative;
-  z-index: 2;
-  transition: color 0.2s;
-}
+.recipe-card-title a { text-decoration: none; color: inherit; transition: color 0.2s; }
 .recipe-card:hover .recipe-card-title a { color: var(--gold-bright); }
 
-.recipe-card-desc {
-  font-size: 0.9375rem;
-  color: var(--text-dim);
-  line-height: 1.6;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+/* One line of tags: any that don't fit wrap out of sight */
+.recipe-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-content: flex-start;
+  height: 1.85rem;
   overflow: hidden;
 }
-
-.recipe-card-meta {
-  display: flex;
-  gap: 1.25rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
-}
-.recipe-card-meta:not(:has(.recipe-meta-item)) { display: none; }
-.recipe-meta-item dt {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
-.recipe-meta-item dd {
-  font-size: 0.9375rem;
-  color: var(--gold);
-}
+.recipe-card-tags .tag { z-index: 2; }
 
 /* Hidden cards during search */
 .recipe-card[hidden],
@@ -593,6 +563,37 @@ ul, ol { list-style: none; }
   max-width: var(--page-w);
   margin: 0 auto;
   padding: clamp(1.75rem, 5vw, 4rem) var(--gap) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+/* Photo: across the top on phones, beside the title on wider screens */
+.recipe-photo { margin-bottom: 1.25rem; }
+.recipe-photo img,
+.recipe-photo .photo-placeholder {
+  display: flex;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.recipe-photo .photo-placeholder { aspect-ratio: 2; font-size: 1.75rem; }
+.recipe-photo figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--text-faint);
+}
+.recipe-photo a { color: inherit; }
+
+@media (min-width: 800px) {
+  .recipe-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .recipe-photo { order: 1; margin: 0; }
+  .recipe-photo img,
+  .recipe-photo .photo-placeholder { aspect-ratio: 17 / 20; }
 }
 
 .recipe-hero-tags {
@@ -954,28 +955,17 @@ ul, ol { list-style: none; }
     grid-template-columns: 1fr;
   }
 
-  /* Compact cards: title, then tags and facts on one line, so more fit on screen */
+  /* Two photo cards a row */
   .home-hero { padding-top: 1.5rem; padding-bottom: 1.25rem; }
   .home-hero-title { font-size: 2.375rem; margin-bottom: 0.75rem; }
   .home-hero-sub { font-size: 0.9375rem; line-height: 1.5; margin-bottom: 1rem; }
   .search-input { padding-top: 0.7rem; padding-bottom: 0.7rem; }
   .search-count { margin-top: 0.5rem; }
-  .recipes-grid { gap: 0.6rem; }
-  .recipe-card-body {
-    flex-flow: row wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 0.75rem;
-    padding: 0.75rem 0.9rem;
-  }
-  .recipe-card-title { order: -1; width: 100%; font-size: 1.1875rem; }
-  .recipe-card-desc { display: none; }
-  .recipe-card-tags .tag:nth-child(n + 3) { display: none; }
-  .recipe-card-meta { gap: 0.75rem; margin: 0; padding: 0; border: none; }
-  .recipe-meta-item { display: flex; align-items: baseline; gap: 0.35rem; }
-  .recipe-meta-item dt { text-transform: none; letter-spacing: 0; font-size: 0.8125rem; }
-  .recipe-meta-item dd { font-size: 0.8125rem; }
-  .recipe-meta-item:first-child:not(:last-child) dt { display: none; }  /* "30 mins" needs no label */
+  .recipes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.65rem; }
+  .recipe-card { gap: 0.5rem; }
+  .recipe-card-title { font-size: 1.0625rem; }
+  .recipe-card-tags .tag { padding: 0.15rem 0.5rem; letter-spacing: 0.02em; }
+  .photo-placeholder { padding: 0.75rem; font-size: 1.0625rem; }
 
   .recipe-meta-bar { width: 100%; }
   .meta-bar-item { min-width: 100px; padding: 0.65rem 0.4rem; }
