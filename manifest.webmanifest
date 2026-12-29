@@ -1,0 +1,19 @@
+---
+---
+{
+  "id": "{{ '/' | relative_url }}",
+  "name": {{ site.title | jsonify }},
+  "short_name": "Recipe Vault",
+  "description": {{ site.description | jsonify }},
+  "start_url": "{{ '/' | relative_url }}",
+  "scope": "{{ '/' | relative_url }}",
+  "display": "standalone",
+  "background_color": "#17161a",
+  "theme_color": "#17161a",
+  "icons": [
+    { "src": "{{ '/assets/icons/icon-192.png' | relative_url }}", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "{{ '/assets/icons/icon-512.png' | relative_url }}", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "{{ '/assets/icons/icon-192.png' | relative_url }}", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "{{ '/assets/icons/icon-512.png' | relative_url }}", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
